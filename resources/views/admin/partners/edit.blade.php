@@ -2,6 +2,6 @@
     {!! BootForm::open()->put()->action(route('admin::update-partner', $model->id))->addClass('form') !!}
 
     {!! BootForm::bind($model) !!}
-    @include('admin::partners._form')
+    @include('admin.partners._form')
     {!! BootForm::close() !!}
 </x-core::layouts.admin>
