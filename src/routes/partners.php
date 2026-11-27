@@ -53,7 +53,7 @@ Route::middleware('admin')
 /*
  * API routes
  */
-Route::middleware(['api', 'auth:api'])->prefix('api')->group(function (Router $router): void {
+Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router $router): void {
     $router->get('partners', [ApiController::class, 'index'])->middleware('can:read partners');
     $router->patch('partners/{partner}', [ApiController::class, 'updatePartial'])->middleware('can:update partners');
     $router->delete('partners/{partner}', [ApiController::class, 'destroy'])->middleware('can:delete partners');
