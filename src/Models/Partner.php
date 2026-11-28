@@ -105,7 +105,9 @@ class Partner extends Model implements Sortable
     {
         $locale ??= app()->getLocale();
 
-        return ModuleUrl::item('partners', $this->translate('slug', $locale), $locale);
+        $slug = $this->translate('slug', $locale);
+
+        return ModuleUrl::item('partners', is_string($slug) ? $slug : null, $locale);
     }
 
     public function previewUrl(?string $locale = null): ?string
