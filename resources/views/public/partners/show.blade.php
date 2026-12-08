@@ -35,7 +35,7 @@
                 'url' => $model->website,
             ]"
             />
-            <p class="partner-summary">{!! nl2br($model->summary) !!}</p>
+            <p class="partner-summary">{!! nl2br(e($model->summary)) !!}</p>
             @if ($model->image)
                 <figure class="partner-picture">
                     <img
